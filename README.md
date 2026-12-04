@@ -9,6 +9,72 @@ Skills for Claude Code.
 
 Each skill's `SKILL.md` holds its checklist and documents the script beside it.
 
+## anti-ai-writing-tropes
+
+The checklist covers definitions, stance and agency, sentence shapes, openings
+and closings, transitions, headings, comments and register. Each habit comes
+with a rewrite that keeps every fact:
+
+> It's not a cache. It's a log. → It is a log.
+>
+> The CLI doesn't just fetch the page, it caches it. → The CLI fetches the page
+> and caches it.
+>
+> The lockfile knows which versions to install. → The lockfile lists the
+> versions to install.
+>
+> The parser reads the header. It checks the version. It rejects old files. →
+> The parser reads the version from the header and rejects old files.
+>
+> The rate limit counts retries. A retry is still a request. → The rate limit
+> counts retries as requests.
+
+[`scan.sh`](skills/anti-ai-writing-tropes/scan.sh) splits the Markdown, MDX,
+LaTeX, reStructuredText and plain-text files under a path into sentences and
+prints each sentence that matches a trope, labeled with its section of the
+checklist:
+
+```
+[register] docs/intro.md:1:The parser is robust and leverages a comprehensive cache.
+[coldstart] docs/intro.md:3:It runs the same engine as the app.
+```
+
+A hit is a lead to read in context, and some hits are fine as written.
+`scan.sh --summary` counts the hits per file and label instead.
+
+## user-guide-audit
+
+The audit cuts what the interface already says, merges pages that answer the
+same question, orders sections the way a newcomer uses the product, and puts
+a screenshot where a paragraph described the screen:
+
+> This section describes the modulation system, which provides several ways
+> to animate parameters. → Click **+ mod** on a row to add a slow drift to
+> that control.
+>
+> A paragraph that walks through every button in a panel → A screenshot of the
+> panel, with the labels in its alt text.
+
+[`walls.sh`](skills/user-guide-audit/walls.sh) prints the words and figures on
+each Markdown page under a path, then marks:
+
+- `[wall]` a paragraph or bullet over four lines
+- `[bare]` a section of 150 words or more with no figure
+- `[alt]` an image with no alt text
+- `[orphan]` a page no other page links to
+- `[overlap]` a heading that appears on two pages
+
+```
+page                     words figs
+docs/getting-started.md    467    6
+docs/faq.md                 15    0
+
+[wall] docs/getting-started.md:5: 5 lines: The first time you open the app...
+[bare] docs/getting-started.md:3: 183 words, no figure: ## Your first project
+[orphan] docs/faq.md
+[overlap] "install": docs/faq.md, docs/getting-started.md
+```
+
 ## Install
 
 As a plugin:
