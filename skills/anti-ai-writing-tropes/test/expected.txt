@@ -45,3 +45,7 @@
 [agency] post.mdx:13:GTEx transcript estimates credit isoform … with a third of the gene.
 [agency] post.mdx:21:The caption keeps its own sentence about the figure.
 [label] 83:What a card holds
+[contrast] 108:The CLI doesn't just fetch the page, it caches it.
+[contrast] 110:It's not a cache.
+[agency] 112:The lockfile knows which versions to install.
+[agency] 116:The log already remembers every request.

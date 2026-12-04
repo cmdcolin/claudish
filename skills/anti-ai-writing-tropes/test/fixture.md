@@ -104,3 +104,13 @@ In T-ALL the gene is switched on in a lineage where it should be silent. Leukemi
 ## Loading the tracks {#loading-both-tracks}
 
 The adapter reads the file.
+
+The CLI doesn't just fetch the page, it caches it.
+
+It's not a cache.
+
+The lockfile knows which versions to install.
+
+The user knows which versions to install.
+
+The log already remembers every request.

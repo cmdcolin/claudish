@@ -13,16 +13,33 @@ Each skill's `SKILL.md` holds its checklist and documents the script beside it.
 
 The checklist covers definitions, stance and agency, sentence shapes, openings
 and closings, transitions, headings, comments and register. Each habit comes
-with a rewrite that keeps every fact:
+with a rewrite that keeps every fact, and two of the habits are worth fixing
+first.
+
+**Contrastive framing.** A sentence defines a thing against an alternative
+the reader never raised. The rewrite states the fact and drops the
+alternative.
 
 > It's not a cache. It's a log. → It is a log.
 >
 > The CLI doesn't just fetch the page, it caches it. → The CLI fetches the page
 > and caches it.
 >
+> Each cache entry is stamped with an expiry time, not compared against the
+> source. → Each cache entry is stamped with an expiry time.
+
+**Inanimate agency.** A file, log or function knows, remembers or wants
+something. The rewrite names the actor or uses a verb of description, such as
+lists, contains or marks.
+
 > The lockfile knows which versions to install. → The lockfile lists the
 > versions to install.
 >
+> The log remembers every request. → The log contains every request.
+
+The rest of the checklist works the same way, as with a run of short
+sentences or an aphorism that closes a section:
+
 > The parser reads the header. It checks the version. It rejects old files. →
 > The parser reads the version from the header and rejects old files.
 >
