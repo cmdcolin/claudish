@@ -960,11 +960,12 @@ markers above and labels each hit by its section: `contrast`, `negative`,
   the attributes of a JSX tag, and reads a `{…}` expression in text as `…`.
 - A hit prints the whole sentence with the line it starts on, so a pattern
   that spans a line break still matches.
-- `contrast` marks "doesn't just" and a sentence that opens on "It's not",
-  "This is not" or "That is not", the first half of "It's not X. It's Y."
-- `agency` marks a subject other than a person (user, reader, developer and
-  the like) that knows, remembers, forgets, wants, understands, cares,
-  believes, decides or insists.
+- `contrast` marks "doesn't just" and a sentence that opens on "It's not a",
+  "This is not the" and the like, the first half of "It's not X. It's Y."
+  "This is not supported" passes.
+- `agency` marks a subject other than a person or pronoun (user, reader,
+  developer, we, they and the like) that knows, remembers, forgets, wants,
+  understands, cares, believes, decides or insists.
 - `agency` also marks a patch, log, file, spec, schema or header that records,
   describes, tells, expresses, encodes or captures, and a document, file,
   config or other data object that leaves something to someone ("the document

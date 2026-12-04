@@ -49,3 +49,5 @@
 [contrast] 110:It's not a cache.
 [agency] 112:The lockfile knows which versions to install.
 [agency] 116:The log already remembers every request.
+[agency] 118:The tests decide which build ships.
+[coldstart] 122:This is not supported on Windows.

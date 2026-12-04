@@ -114,3 +114,9 @@ The lockfile knows which versions to install.
 The user knows which versions to install.
 
 The log already remembers every request.
+
+The tests decide which build ships.
+
+Make sure that we know the version.
+
+This is not supported on Windows.

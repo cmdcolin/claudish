@@ -117,13 +117,13 @@ scan() {
     awk -v label="$label" 'NR == FNR { m[FNR] = $0; next }
       { i = index($0, ":"); print m[substr($0, 1, i - 1)] "\t" label "\t" substr($0, i + 1) }' "$tmp/meta" - >> "$tmp/hits"
 }
-scan contrast   ''  'is what |which is what|is where |rather than|, not |n.t just|^(It|This|That)(.s| is) not |instead of|isn.t (the|about)|not because|\b[a-z]+s only '
+scan contrast   ''  'is what |which is what|is where |rather than|, not |n.t just|^(It|This|That)(.s| is) not (a|an|the|just|about|only) |instead of|isn.t (the|about)|not because|\b[a-z]+s only '
 scan negative   ''  '\b(does not|doesn.t|do not|don.t|cannot|can.t|never) (record|store|hold|contain|carry|include|say|tell|track|keep)s?\b|\b(holds|carries|records|stores) no\b'
 scan aphorism   ''  ', not (who|what|where|when|how|which|why)\b|, not .*( and not | instead of | rather than )'
 scan shape      ''  '(^|\. )So that | — | -- |the (whole )?point|honest|payoff|worth (naming|noting|being)|key insight|the result\?'
 scan agency     ''  '\b(cannot|doesn.t|does not) know|says |exists to|earns|buys |load-bearing|one-way door|footgun|moves the needle|surfaces |for free|costs? nothing|stands? between|\b(its|their) own\b|\bcarr(y|ies|ied|ying|iage|iers?)\b'
-scan agency     'i' '(^|[^a-z])(the|a|an|each|every|this|that|its|their) [a-z]+ (already |also |still |only )?(knows|remembers|forgets|wants|understands|cares|believes|decides|insists)([^a-z]|$)' \
-  '(^|[^a-z])(the|a|an|each|every|this|that|its|their) (user|reader|person|developer|author|maintainer|team|viewer|writer|human|operator|caller)s? '
+scan agency     'i' '(^|[^a-z])(the|a|an|each|every|this|that|its|their) [a-z]+ (already |also |still |only )?(know|remember|forget|want|understand|care|believe|decide|insist)s?([^a-z]|$)' \
+  '(^|[^a-z])(the|a|an|each|every|this|that|its|their) (user|reader|person|people|developer|author|maintainer|owner|reviewer|contributor|customer|team|viewer|writer|human|operator|caller|i|we|you|he|she|they|one|someone|everyone|nobody)s? '
 scan figure     ''  '\b(lands?|landed|landing) (in|inside|on|at)\b|\b(lives?|living) (in|on|under)\b|\bcollaps(e|es|ed|ing) (them |it |the [a-z]+ )?(in)?to\b|\b(rots?|rotting|goes stale|drifts?)\b|\b(dial|knob|lever)s?\b|\bthe shape of\b|\b(a|the) trap\b'
 scan agency     'i' '\b(estimates?|numbers?|counts?|reads?|measures?|values?|scores?) (also |still |both )?(credit|credits|put|puts|mislead|misleads|disagree|disagrees|splice|splices|restore|restores)\b'
 scan agency     'i' '\b(patch(es)?|logs?|files?|documents?|specs?|schemas?|headers?|changelogs?|manifests?) (already |also )?(records?|describes?|tells?|expresses?|encodes?|captures?)\b'
