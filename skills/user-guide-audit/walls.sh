@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: walls.sh <dir-or-file>...
-# Maps a set of Markdown guide pages: words and figures per page, then the
+# Maps a set of Markdown and MDX guide pages: words and figures per page, then the
 # leads an audit reads in context.
 #   [wall]    a paragraph or bullet over 4 lines, at 100 characters a line
 #   [bare]    a section of 150+ words of prose with no figure
@@ -15,7 +15,10 @@ for t in "${targets[@]}"; do
 done
 files=()
 while IFS= read -r -d '' f; do files+=("$f"); done < <(
-  find "${targets[@]}" -name '*.md' -not -path '*/node_modules/*' -not -path '*/.git/*' -print0 2>/dev/null | sort -z
+  find "${targets[@]}" \( -path '*/.git' -o -path '*/node_modules' -o -path '*/.claude' \
+    -o -path '*/dist' -o -path '*/esm' -o -path '*/build' -o -path '*/target' \
+    -o -path '*/coverage' -o -path '*/vendor' -o -path '*/.venv' \) -prune -o \
+    -type f \( -name '*.md' -o -name '*.mdx' \) -print0 2>/dev/null | sort -z
 )
 [ ${#files[@]} -eq 0 ] && exit "$status"
 
@@ -68,8 +71,9 @@ awk '
 # A page is linked when another page has a Markdown or HTML link, inline or
 # by reference, whose target resolves to it, relative to the linking page. A
 # target without an extension also matches target.md, target/README.md and
-# target/index.md, and a site-root target (/docs/x) matches a page whose path,
-# less .md, shares its trailing path segments.
+# target/index.md, or their .mdx forms, and a site-root target (/docs/x)
+# matches a page whose path, less .md or .mdx, shares its trailing path
+# segments.
 awk "$markdown"'
   function norm(p,  n, i, k, seg, out) {
     n = split(p, seg, "/"); k = 0
@@ -89,7 +93,7 @@ awk "$markdown"'
     if (t == "" || t ~ /^[a-z]+:/) return
     if (t ~ /^\//) { rooted[norm(t)] = 1; return }
     base = norm(dir(from) "/" t)
-    n = split(base "|" base ".md|" base "/README.md|" base "/index.md", cands, "|")
+    n = split(base "|" base ".md|" base "/README.md|" base "/index.md|" base ".mdx|" base "/README.mdx|" base "/index.mdx", cands, "|")
     for (i = 1; i <= n; i++) if (cands[i] != norm(from)) linked[cands[i]] = 1
   }
   FNR == 1 { pages[norm(FILENAME)] = FILENAME }
@@ -106,10 +110,10 @@ awk "$markdown"'
       ok = (p in linked)
       for (r in rooted) {
         if (ok) break
-        stem = p; sub(/(\/(README|index))?\.md$/, "", stem)
+        stem = p; sub(/(\/(README|index))?\.mdx?$/, "", stem)
         if (endswith(r, stem) || endswith(stem, r)) ok = 1
       }
-      if (!ok && p !~ /(^|\/)README\.md$/) print "[orphan] " pages[p]
+      if (!ok && p !~ /(^|\/)README\.mdx?$/) print "[orphan] " pages[p]
     }
   }
 ' "${files[@]}" | sort

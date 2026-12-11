@@ -3,7 +3,8 @@ fixture.md                                          467    6
 guide.md                                             15    0
 other.md                                             11    0
 rooted.md                                            13    0
-sub/user-guide.md                                    14    0
+sub/notes.mdx                                        10    1
+sub/user-guide.md                                    17    0
 user-guide.md                                        11    0
 
 [wall] fixture.md:5: 5 lines: One two three four five six seven eight nine ten eleven twel

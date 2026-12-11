@@ -133,8 +133,10 @@ the figure.
 
 ## walls.sh
 
-`walls.sh` reads the Markdown files under a path, skipping frontmatter and
-fenced code, and prints a table of words and figures per page, then:
+`walls.sh` reads the Markdown and MDX files under a path, skipping frontmatter,
+fenced code and the build and tool directories `scan.sh` skips (`.claude`,
+`node_modules`, `dist` and the like). It prints a table of words and figures
+per page, then:
 
 - `[wall]` a paragraph or bullet over four lines, counting a line as 100
   characters

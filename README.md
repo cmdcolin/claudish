@@ -13,8 +13,7 @@ Each skill's `SKILL.md` holds its checklist and documents the script beside it.
 
 The checklist covers definitions, stance and agency, sentence shapes, openings
 and closings, transitions, headings, comments and register. Each habit comes
-with a rewrite that keeps every fact, and two of the habits are worth fixing
-first.
+with a rewrite that keeps every fact, as in these two habits:
 
 **Contrastive framing.** A sentence defines a thing against an alternative
 the reader never raised. The rewrite states the fact and drops the
@@ -37,8 +36,8 @@ lists, contains or marks.
 >
 > The log remembers every request. → The log contains every request.
 
-The rest of the checklist works the same way, as with a run of short
-sentences or an aphorism that closes a section:
+Two more habits from the checklist, a run of short sentences and an aphorism
+that closes a section, with their rewrites:
 
 > The parser reads the header. It checks the version. It rejects old files. →
 > The parser reads the version from the header and rejects old files.
@@ -73,7 +72,7 @@ a screenshot where a paragraph described the screen:
 > panel, with the labels in its alt text.
 
 [`walls.sh`](skills/user-guide-audit/walls.sh) prints the words and figures on
-each Markdown page under a path, then marks:
+each Markdown or MDX page under a path, then marks:
 
 - `[wall]` a paragraph or bullet over four lines
 - `[bare]` a section of 150 words or more with no figure
