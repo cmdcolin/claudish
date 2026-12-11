@@ -29,8 +29,8 @@ before each arrow is the habit, and the text after it is the sentence to write.
   keep the rest as full sentences. Compressing every sentence yields a
   [staccato run](#sentence-shapes) or a
   [compressed noun phrase](#sentence-shapes).
-- Improving a document: start by cutting. Fixing every sentence of a document
-  that keeps every paragraph makes it longer, because the fixes add clauses. Keep
+- Improving a document: start by cutting. A pass that fixes every sentence and
+  keeps every paragraph makes the document longer, because the fixes add clauses. Keep
   the tables, numbers and examples a reader looks up, and delete the prose that
   walks through them.
 - Rewording a paragraph: rewrite the whole paragraph and reflow it. See
@@ -673,8 +673,8 @@ mechanism, such as the file the new one is converted from.
 **Rewrite the paragraph as a unit.** A clause or sentence pushed into an
 existing paragraph to keep the change small breaks the sequence the host
 sentences were written in: a new subject arrives with no backward link, a
-three-item list gains an example on two items, a citation lands on the second
-mention of a name. Moving a sentence verbatim carries its old defects along.
+three-item list gains an example on two items, a citation is attached to the
+second mention of a name. A sentence moved verbatim keeps its old defects.
 Rewrite the paragraph, then read the rules against the whole.
 
 > The process limit caps the batch size, where the server renders each
@@ -708,8 +708,8 @@ its place; rearranging its words leaves it as vague as before.
 Rename a teaser, a heading built on a pronoun ("What it says"), and one in ALL
 CAPS or title case the same way.
 
-**Name what the section contains.** A heading that gives its subject agency, or
-says what a thing is not, tells a scanning reader little.
+**Name what the section contains.** A scanning reader learns little from a
+heading that gives its subject agency or says what a thing is not.
 
 > What a database answers → Contents and limitations
 >
@@ -803,7 +803,7 @@ fact, and keep the claim it made.
 > what a `for` loop could do instead (now claims the loop would work) → the
 > largest piece of machinery in the library, in place of a sequential `for` loop
 
-**A clause carries the rationale.** Keep the measurement and the non-obvious
+**Give the rationale in one clause.** Keep the measurement and the non-obvious
 constraint, and put repeated rationale in one place with pointers to it.
 
 > // We considered leaving the keys in fetch order, but the diff output has to
@@ -948,11 +948,12 @@ repeats it.
 ## Quick scan
 
 `scan.sh` beside this file splits the Markdown (including MDX), LaTeX,
-reStructuredText and plain-text files under a path into sentences, greps each sentence for the
-markers above and labels each hit by its section: `contrast`, `negative`,
-`aphorism`, `shape`, `agency`, `figure`, `gerund`, `colon`, `apposition`,
-`opening`, `passive`, `history`, `register`, `pitch`, `claim`, `number`,
-`float`, `coldstart`, `label`, `staccato` and `short`. Read each hit in context.
+reStructuredText and plain-text files under a path into sentences, greps each
+sentence for the markers above and labels each hit with the kind of trope:
+`contrast`, `negative`, `shape`, `agency`, `figure`, `gerund`, `colon`,
+`apposition`, `opening`, `passive`, `history`, `register`, `pitch`, `claim`,
+`number`, `float`, `coldstart`, `label`, `staccato` and `short`. Read each hit
+in context.
 
 - The scan skips YAML frontmatter, fenced code, inline code, URLs and HTML
   comments, and prunes `node_modules`, `dist`, `esm`, `build`, `.claude` and
@@ -986,14 +987,16 @@ markers above and labels each hit by its section: `contrast`, `negative`,
 - `coldstart` marks a paragraph or list item that opens on a pronoun, a demonstrative, a
   count such as "Both" or "The two", or a sentence-initial "So", "And" or
   "Hence". A paragraph after a list that opens on "These" is usually fine.
-- `label` ignores a heading's `{#anchor}` id. It marks a heading or bold preface (`**…**`, `\textbf{…}`,
-  `\section{…}`) with a word that points outside it: same, both, the two,
-  this, these, such, other, rest, it, them or they.
+- `label` ignores a heading's `{#anchor}` id. It marks a heading or bold
+  preface (`**…**`, `\textbf{…}`, `\section{…}`) with a word that points
+  outside it (same, both, the two, this, these, such, other, rest, it, them or
+  they), and a heading that opens on "What".
 - `staccato` marks a paragraph or bullet with three sentences in a row of six
   words or fewer.
 - `short` marks a sentence of seven words or fewer, with no code or link, in a
   paragraph of two or more sentences: a candidate verdict sentence. A citation
-  ending in a year ("Stankey et al. (2024).") is skipped, and a sentence does
+  ending in a year ("Stankey et al. (2024).") is skipped, as is a sentence
+  opening on "See", "For example", "Returns", "Run" or "Use". A sentence does
   not end at an author's initial ("Li H.") or a menu label's ellipsis
   ("**Y axis... → Clip**").
 - `history` matches ALL-CAPS emphasis words such as NOT, ONLY and SAME, but
